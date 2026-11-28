@@ -36,7 +36,7 @@ def compute_accuracy(model, data_loader, device):
             logits = outputs['logits']
             predicted_labels = torch.argmax(logits, dim=1)
             num_examples += labels.size(0)
-            correct_pred = (predicted_labels == labels).sum()
+            correct_pred += (predicted_labels == labels).sum()
 
         return correct_pred.float() / num_examples * 100
 
