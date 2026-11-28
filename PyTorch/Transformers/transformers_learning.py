@@ -34,7 +34,7 @@ def compute_accuracy(model, data_loader, device):
 
             outputs = model(input_ids, attention_mask=attention_mask)
             logits = outputs['logits']
-            predicted_labels = torch.ragmax(logits, dim=1)
+            predicted_labels = torch.argmax(logits, dim=1)
             num_examples += labels.size(0)
             correct_pred = (predicted_labels == labels).sum()
 
