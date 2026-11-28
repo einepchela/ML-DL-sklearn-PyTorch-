@@ -12,7 +12,7 @@ from transformers import DistilBertForSequenceClassification
 
 class IMDbDataset(torch.utils.data.Dataset):
     def __init__(self, encodings, labels):
-        self.enocdings = encodings
+        self.encodings = encodings
         self.labels = labels
 
     def __getitem__(self, idx):
